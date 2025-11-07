@@ -1,0 +1,16 @@
+<h1 class="text-center">Show Page: </h1>
+
+<div class="d-flex justify-content-center">
+  <div class="card d-flex align-items-center text-center" style="width: 18rem;">
+    <div class="card-body">
+     <h5 class="card-title">Title : <%= @blog.title %> </h5> <br>
+     <h6 class="card-subtitle mb-2 text-muted"><b>Status :</b><%= @blog.status %> </h6> <br>
+     <p class="card-text"><b> Content : </b> <%= @blog.content %> </p> <br>
+   </div>
+   <div class="d-flex align-items-center pb-3">
+      <%= link_to "Back", blogs_path, class: "btn btn-primary btn-sm" %> <br>
+      <%= link_to "Edit", edit_blog_path(@blog), class: "btn btn-warning btn-sm ms-3" %> <br>
+      <%= button_to "Destroy", @blog, method: :delete, class: "btn btn-danger btn-sm ms-3" %>
+    </div>
+  </div>
+</div>
