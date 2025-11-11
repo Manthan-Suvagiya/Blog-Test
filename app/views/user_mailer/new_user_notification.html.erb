@@ -1,0 +1,13 @@
+<h5>New User Signed Up</h5>
+
+<p>Hello Admin,</p>
+
+<p>A new user has just signed up:</p>
+
+<ul>
+  <li>Email: <%= @user.email %></li>
+  <li>Signed up at: <%= @user.created_at.strftime("%d %b %Y %H:%M") %></li>
+</ul>
+
+<p>Thanks,</p>
+<p>Your blog Application</p>

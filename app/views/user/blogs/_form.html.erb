@@ -1,4 +1,4 @@
-<%= form_with(model: blog) do |form| %>
+<%= form_with(model: [:user, @blog]) do |form| %>
   <div class="container mt-4 w-25"> 
 
     <div class="mb-3">
@@ -16,12 +16,12 @@
       <%= form.select :status, [['Draft', 'draft'], ['Published', 'published']], {}, { class: "form-select" } %>
     </div>
     
-   <div class="d-flex">
+    <div class="d-flex">
       <div class="actions me-5">
           <%= form.submit class: "btn btn-primary" %>
       </div>
       <div class="actions ms-5">
-          <%= link_to 'Back', blogs_path, class: "btn btn-primary" %>
+          <%= link_to 'Back', user_blogs_path, class: "btn btn-primary" %>
       </div>
     </div>
 

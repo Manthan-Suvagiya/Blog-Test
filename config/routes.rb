@@ -1,5 +1,7 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: {
+    registrations: "users/registrations"
+  }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -13,8 +15,16 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :blogs
-  root "blogs#index"
 
-  resources :users
+  root "user/blogs#index"
+
+  namespace :admin do
+    resources :blogs
+    resources :users
+  end
+
+  namespace :user do
+    get "blogs/my_blogs", to: "blogs#my_blogs", as: :my_blogs
+    resources :blogs
+  end
 end

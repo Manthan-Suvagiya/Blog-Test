@@ -1,8 +1,16 @@
 class UserMailer < ApplicationMailer
   default from: "manthansuvagiya25@gmail.com"
 
-  def login_email(user)
+  def new_user_notification(user)
     @user = user
-    mail(to: @user.email, subject: "You just logged in!")
+    puts @user.inspect
+    mail(to: @user.email, subject: "New User Signed Up!")
+  end
+
+  def new_blog_notification(blog)
+    @blog = blog
+    @user = blog.user
+    @admin_email = User.with_role(:admin).pluck(:email)
+    mail(to: @admin_email, subject: "New Blog Created by #{@user.email}")
   end
 end
