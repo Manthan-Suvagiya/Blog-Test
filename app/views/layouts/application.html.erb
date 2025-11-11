@@ -30,7 +30,9 @@
           <%= link_to 'View All Users', admin_users_path, class: "text-light btn" %>
         <% end %>
         <div class="d-flex align-items-center gap-5">
-          <%= image_tag current_user.profile, class: "rounded-circle", alt: "Profile", style: "width:50px" %>
+          <% if current_user.profile.attached? %>
+            <%= image_tag current_user.profile, class: "rounded-circle", alt: "Profile", style: "width:50px" %>
+          <% end %>
           Welcome, <%= current_user.email %>!
           <%= button_to "Logout", destroy_user_session_path, method: :delete %>
         </div>
