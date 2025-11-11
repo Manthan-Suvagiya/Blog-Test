@@ -7,11 +7,21 @@ class User < ApplicationRecord
 
   has_many :blogs, dependent: :destroy
 
-  after_create :assign_default_role
+  has_one_attached :profile
+
+  after_create :assign_default_role, :notify_admin
+
+  def admin?
+    has_role?(:admin)
+  end
 
   private
 
   def assign_default_role
     self.add_role(:user) if self.roles.blank?
+  end
+
+  def notify_admin
+    UserMailer.new_user_notification(self).deliver_later
   end
 end

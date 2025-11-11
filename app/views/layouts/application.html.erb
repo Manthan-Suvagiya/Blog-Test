@@ -24,17 +24,21 @@
 
   <body>
 
-  <% if user_signed_in? %>
-    <% if current_user.has_role?(:admin) %>
-      <%= link_to 'View All Users', users_path %> |
-    <% end %>
-    Welcome, <%= current_user.email %>!
-    <%= button_to "Logout", destroy_user_session_path, method: :delete %>
-  <% else %>
-    <%= link_to "Login", new_user_session_path %>
-    <%= link_to "Sign Up", new_user_registration_path %>
-  <% end %> <br>
-
-    <%= yield %>
+    <nav class="navbar navbar-dark bg-primary text-light p-2">
+      <% if user_signed_in? %>
+         <% if current_user.has_role?(:admin) %>
+          <%= link_to 'View All Users', admin_users_path, class: "text-light btn" %>
+        <% end %>
+        <div class="d-flex align-items-center gap-5">
+          <%= image_tag current_user.profile, class: "rounded-circle", alt: "Profile", style: "width:50px" %>
+          Welcome, <%= current_user.email %>!
+          <%= button_to "Logout", destroy_user_session_path, method: :delete %>
+        </div>
+      <% else %>
+        <%= link_to "Login", new_user_session_path %>
+        <%= link_to "Sign Up", new_user_registration_path %>
+      <% end %>
+    </nav>  
+      <%= yield %>
   </body>
 </html>

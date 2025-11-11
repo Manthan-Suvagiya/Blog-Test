@@ -13,4 +13,12 @@ class Blog < ApplicationRecord
   def self.ransackable_attributes(auth_object = nil)
     [ "title", "content", "status" ]
   end
+
+  after_create :notify_new_blog
+
+  private
+
+  def notify_new_blog
+    UserMailer.new_blog_notification(self).deliver_later
+  end
 end
